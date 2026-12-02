@@ -5,12 +5,44 @@ header.intro-header .post-heading {
   padding: 18px 0 18px;
 }
 <style>
-  header.intro-header { background: white; border-bottom: 1px solid #dce5ec; }
-  .intro-header .post-heading { padding: clamp(24px, 4vw, 52px) 0; color: #22322e; }
-  .intro-header .post-heading h1 { font-size: clamp(30px, 4vw, 48px); }
-  .intro-header .post-heading .subheading, .intro-header .post-heading .meta { color: #465b53; }
-  .intro-header .post-heading .tags a { color: #18584c; border-color: #76988c; }
+  header.intro-header {
+    width: 100%;
+    max-width: {{ page.header_max_width | default: 1200 | plus: 0 }}px;
+    margin-inline: auto;
+    background: #fff;
+    border-bottom: 1px solid #dce5ec;
+  }
+
+  header.intro-header .header-mask {
+    display: none;
+  }
+
+  header.intro-header > .container {
+    max-width: 100%;
+  }
+
+  header.intro-header .post-heading {
+    padding: {{ page.header_padding_top | default: 40 | plus: 0 }}px
+             0
+             {{ page.header_padding_bottom | default: 28 | plus: 0 }}px;
+    color: #22322e;
+  }
+
+  header.intro-header .post-heading h1 {
+    font-size: clamp(30px, 4vw, 48px);
+  }
+
+  header.intro-header .post-heading .subheading,
+  header.intro-header .post-heading .meta {
+    color: #465b53;
+  }
+
+  header.intro-header .post-heading .tags a {
+    color: #18584c;
+    border-color: #76988c;
+  }
 </style>
+
 <header id="main-content" class="intro-header">
     <div class="container">
         <div class="row">
