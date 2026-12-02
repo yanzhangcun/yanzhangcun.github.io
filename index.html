@@ -1,35 +1,56 @@
 ---
-layout: page
+layout: default
 title: "Zhangcun Yan"
-description: "Transportation safety and artificial intelligence"
-academic_home: true
+description: "Transportation safety, mixed-traffic interactions and causal analysis"
 ---
 {% if paginator.page > 1 %}
-  <section aria-labelledby="older-notes">
-    <h2 id="older-notes">Notes archive</h2>
-    {% for post in paginator.posts %}
-      {% include post-entry.html post=post %}
-    {% endfor %}
-    <p><a href="{{ '/blog/' | relative_url }}">All notes</a></p>
-  </section>
+<main class="academic-shell" id="main-content">
+  <h1>Notes archive</h1>
+  {% for post in paginator.posts %}{% include post-entry.html post=post %}{% endfor %}
+  <a href="{{ '/blog/' | relative_url }}">All notes</a>
+</main>
 {% else %}
-<section class="academic-profile" aria-labelledby="profile-title">
+<header class="profile-band">
+  <div class="profile-wrap">
+    <h1>Zhangcun Yan</h1>
+    <p>Lecturer · School of Traffic and Transportation Engineering<br>Changsha University of Science &amp; Technology</p>
+    <ul class="profile-links">
+      <li><a href="{{ '/files/ebooks/Yanzc.pdf' | relative_url }}">Curriculum vitae</a></li>
+      <li><a href="{{ site.google_scholar_url | escape }}">Google Scholar</a></li>
+      <li><a href="mailto:{{ site.email | escape }}">Email</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main-content" class="profile-wrap profile-body">
+  <aside><nav aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#research">Research</a>
+    <a href="#notes">Recent notes</a>
+  </nav></aside>
   <div>
-    <h2 id="profile-title">Profile</h2>
-    {% include research-profile.html %}
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>I study traffic safety and mobility using high-resolution trajectory data, computer vision, and causal analysis. I received my Ph.D. in Transportation Engineering from Tongji University and was a visiting Ph.D. student in <a href="https://n.saunier.free.fr/saunier/">Nicolas Saunier’s research group</a> at Polytechnique Montréal.</p>
+    </section>
+    <section id="research">
+      <h2>Research directions</h2>
+      <article><h3>Traffic safety and mixed-traffic interactions</h3>
+        <p>My work examines how motorized and non-motorized road users interact at intersections, with an emphasis on modeling behavior and identifying safety risks.</p>
+        <p class="research-record"><span>Conference presentation · TRB 2024</span><a href="{{ '/files/TRB_2024_01_09.pdf' | relative_url }}">Investigating and Modeling Motorized and Non-Motorized Interaction Behavior in Shared Spaces of Intersections</a></p>
+      </article>
+      <article><h3>Causal discovery and counterfactual reasoning</h3>
+        <p>I am interested in using causal methods to understand relationships in transportation data and assess how outcomes might change under different conditions.</p>
+      </article>
+      <article><h3>Multimodal AI and intelligent traffic control</h3>
+        <p>My interests include multimodal language models for transportation, traffic state prediction, and intelligent control.</p>
+      </article>
+    </section>
+    <section id="notes">
+      <div class="academic-section-head"><h2>Recent notes</h2><a href="{{ '/blog/' | relative_url }}">All notes</a></div>
+      {% for post in site.posts limit: 3 %}
+        {% include post-entry.html post=post %}
+      {% endfor %}
+    </section>
   </div>
-  <div>
-    <h2>Research interests</h2>
-    {% include research-interests.html %}
-  </div>
-</section>
-<section aria-labelledby="recent-title">
-  <div class="academic-section-head">
-    <h2 id="recent-title">Recent notes</h2>
-    <a href="{{ '/blog/' | relative_url }}">All notes</a>
-  </div>
-  {% for post in site.posts limit: 4 %}
-    {% include post-entry.html post=post %}
-  {% endfor %}
-</section>
+</main>
 {% endif %}

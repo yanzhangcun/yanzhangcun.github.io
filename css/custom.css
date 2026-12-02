@@ -55,3 +55,24 @@
   .academic-entry { gap:.15rem; }
 }
 .academic-sidebar-heading { font-size: 1rem; }
+
+.profile-wrap { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+.profile-band { background: #edf3f1; border-block: 1px solid #cadad6; padding-block: clamp(1rem, 2vw, 1.65rem); color: #203831; }
+.profile-band h1 { margin: 0; font: 500 clamp(2.25rem, 5vw, 3.25rem)/1.08 Georgia, serif; letter-spacing: -.025em; }
+.profile-band p { margin: .45rem 0; font: 1rem/1.45 system-ui, sans-serif; }
+.profile-links { display:flex; flex-wrap:wrap; list-style:none; gap:.4rem 1.25rem; padding:0; margin:.55rem 0 0; }
+.profile-links a, .profile-body a { color:#18584c; text-decoration:underline; text-underline-offset:.18em; }
+.profile-body { display:grid; grid-template-columns:9rem minmax(0,1fr); gap:clamp(1rem,4vw,3rem); padding-block:2rem 4rem; color:#22322e; font:1.05rem/1.65 system-ui,sans-serif; }
+.profile-body aside nav { position:sticky; top:1.5rem; border-left:2px solid #cddbd6; padding-left:1rem; }
+.profile-body aside a { display:block; padding:.35rem 0; }
+.profile-body section { scroll-margin-top:1.5rem; margin-bottom:2.5rem; }
+.profile-body h2 { font:500 2rem/1.2 Georgia,serif; margin:0 0 .8rem; }
+.profile-body h3 { font:600 1.2rem/1.4 system-ui,sans-serif; margin:0 0 .4rem; }
+.profile-body article { border-top:1px solid #d8e1dc; padding:1rem 0; }
+.profile-body p { margin:.3rem 0 .65rem; }
+.research-record { border-left:3px solid #87aaa0; padding-left:.85rem; }
+.research-record span { display:block; color:#4d645c; font-size:.875rem; }
+@media(max-width:44rem) {
+  .profile-body { display:block; padding-top:1rem; }
+  .profile-body aside nav { position:static; display:flex; flex-wrap:wrap; gap:1rem; border:0; padding:0 0 1rem; }
+}
