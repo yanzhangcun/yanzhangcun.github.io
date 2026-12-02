@@ -1,0 +1,13 @@
+<article class="academic-entry"{% if include.filterable %} data-post{% endif %}>
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%d %b %Y" }}</time>
+  <div>
+    <h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title | escape }}</a></h3>
+    {% assign summary = include.post.subtitle | default: include.post.excerpt %}
+    {% if summary %}<p>{{ summary | strip_html | normalize_whitespace | truncate: 175 | escape }}</p>{% endif %}
+    {% if include.filterable and include.post.tags.size > 0 %}
+      <ul class="academic-topics" aria-label="Topics">
+        {% for topic in include.post.tags %}<li data-topic="{{ topic | escape }}">{{ topic | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</article>

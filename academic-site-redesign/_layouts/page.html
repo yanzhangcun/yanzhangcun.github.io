@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<main id="main-content" class="academic-shell">
+  <header class="academic-heading{% if page.academic_home %} academic-heading-home{% endif %}">
+    <h1>{{ page.title | default: site.title | escape }}</h1>
+    {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+  </header>
+  {{ content }}
+</main>

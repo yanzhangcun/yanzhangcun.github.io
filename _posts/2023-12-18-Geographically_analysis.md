@@ -4,7 +4,6 @@ title:      Geographically analysising and modeling
 subtitle:   summary
 date:       2023-12-18
 author:     Zhangcun Yan
-header-img: img/post-bg-cook.jpg
 catalog: true
 tags:
     - Notebook

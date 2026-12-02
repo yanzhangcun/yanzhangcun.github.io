@@ -1,0 +1,38 @@
+{
+  "name": "yanzc-homepage",
+  "title": "Zhangcun Yan's Homepage",
+  "description": "Personal academic homepage and blog of Zhangcun Yan.",
+  "author": {
+    "name": "Zhangcun Yan",
+    "email": "zy221418@gmail.com",
+    "url": "https://yanzhangcun.github.io"
+  },
+  "version": "1.7.0",
+  "private": true,
+  "homepage": "https://yanzhangcun.github.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yanzhangcun/yanzhangcun.github.io.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yanzhangcun/yanzhangcun.github.io/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "serve": "bundle exec jekyll serve --livereload",
+    "build": "bundle exec jekyll build",
+    "watch": "grunt watch",
+    "preview": "python3 -m http.server 8020 --directory _site",
+    "clean": "rm -rf _site .jekyll-cache .sass-cache",
+    "deploy": "git push origin master --tags"
+  },
+  "devDependencies": {
+    "grunt": "^1.6.1",
+    "grunt-banner": "^0.6.0",
+    "grunt-contrib-less": "^3.0.0",
+    "grunt-contrib-uglify": "^5.2.2",
+    "grunt-contrib-watch": "^1.1.0"
+  }
+}

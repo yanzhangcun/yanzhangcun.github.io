@@ -4,7 +4,6 @@ title:      Data-twins-intersection
 subtitle:   数字孪生路口相关资料收集
 date:       2024-03-18
 author:     Zhangcun Yan
-header-img: img/sunset2.png
 catalog: false
 tags:
     - Research mertial

@@ -4,7 +4,6 @@ title:      Anomaly detection
 subtitle:   summary
 date:       2023-10-09
 author:     Xinyu Chen and Zhangcun Yan
-header-img: img/post-bg-cook.jpg
 catalog: true
 tags:
     - Notebook

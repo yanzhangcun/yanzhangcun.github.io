@@ -4,7 +4,6 @@ title:      Good Book Summary
 subtitle:   做研究基础书籍总结
 date:       2023-09-10
 author:     Zhangcun Yan
-header-img: img/post-bg-recitewords.jpg
 catalog: false
 tags:
     - 资料总结

@@ -4,7 +4,6 @@ title:      Git
 subtitle:   upload the file from local to github
 date:       2023-12-18
 author:     Zhangcun Yan
-header-img: img/post-bg-universe.jpg
 catalog:      true
 tags:
     - technology notebook

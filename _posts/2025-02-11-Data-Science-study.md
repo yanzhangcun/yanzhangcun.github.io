@@ -4,7 +4,6 @@ title:      Data Science Study Process
 subtitle:   Notebook about learning mathematical-machine learning-visualization
 date:       2025-06-24
 author:     zhangcun yan
-header-img: img/dataAI.png
 catalog:    summmary
 tags:
     - notebook

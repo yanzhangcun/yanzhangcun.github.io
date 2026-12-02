@@ -4,7 +4,6 @@ title:      Dataset collection
 subtitle:   Spatiotemporal data
 date:       2023-09-17
 author:     Zhangcun Yan & Xinyu Chen
-header-img: img/post-bg-alibaba.jpg
 catalog: true
 tags:
     - Bicycle Project

@@ -1,0 +1,95 @@
+# Basic information
+title: "Zhangcun Yan"
+SEOTitle: "Zhangcun Yan | Transportation Safety and Artificial Intelligence"
+
+description: >-
+  Zhangcun Yan is a lecturer at Changsha University of Science
+  and Technology. His research focuses on traffic safety,
+  intelligent transportation systems, causal discovery,
+  multimodal artificial intelligence and traffic control.
+
+keyword: >-
+  Zhangcun Yan, Yan Zhangcun, Changsha University of Science
+  and Technology, Transportation Engineering, Traffic Safety,
+  Intelligent Transportation Systems, Causal Discovery,
+  Artificial Intelligence, Traffic Control
+
+author: "Zhangcun Yan"
+email: "zy221418@gmail.com"
+lang: "en"
+timezone: "Asia/Shanghai"
+
+# Website
+url: "https://yanzhangcun.github.io"
+baseurl: ""
+github_repo: "https://github.com/yanzhangcun/yanzhangcun.github.io"
+
+# Header
+header-img: "img/university-0.jpg"
+
+# Sidebar
+sidebar: true
+sidebar-about-description: >-
+  Lecturer<br>
+  Changsha University of Science and Technology
+
+sidebar-avatar: "/img/yanzc.jpg"
+
+# Social links
+RSS: false
+github_username: "yanzhangcun"
+zhihu_username: "南麓小徒"
+
+google_scholar_url: "https://scholar.google.com/citations?user=HLqAFl0AAAAJ&hl=en"
+linkedin_url: "https://www.linkedin.com/in/zhangcun-yan-7aa842250/"
+
+# Navigation
+nav:
+  - title: "Home"
+    url: "/"
+
+  - title: "About"
+    url: "/about/"
+
+  - title: "Teaching"
+    url: "/teaching/"
+
+  - title: "Talks"
+    url: "/talks/"
+
+  - title: "Blog"
+    url: "/blog/"
+
+  - title: "Resources"
+    url: "/resources/"
+
+# Jekyll build
+permalink: pretty
+paginate: 10
+paginate_path: "/page:num/"
+markdown: kramdown
+highlighter: rouge
+
+plugins:
+  - jekyll-paginate
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+# Theme options
+anchorjs: true
+featured-tags: true
+featured-condition-size: 1
+
+# Files excluded from the generated website
+exclude:
+  - less
+  - node_modules
+  - Gruntfile.js
+  - package.json
+  - package-lock.json
+  - README.md
+  - Gemfile
+  - Gemfile.lock

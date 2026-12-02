@@ -4,7 +4,6 @@ title:      Data sciences and analyze
 subtitle:   Opening datset-Spatiotemporal
 date:       2024-03-27
 author:     Henri Jambo
-header-img: img/post-bg-recitewords.jpg
 catalog: false
 tags:
     - Open dataset

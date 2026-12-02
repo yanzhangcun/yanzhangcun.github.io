@@ -1,0 +1,12 @@
+{% if page.layout == "page" or page.layout == "post" or page.layout == "keynote" %}<a class="academic-skip" href="#main-content">Skip to content</a>{% endif %}
+<nav class="academic-nav" aria-label="Primary navigation">
+  <div class="academic-nav-inner">
+    <a class="academic-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    {% assign current_path = page.url | replace: '/index.html', '/' %}
+    <ul>
+      {% for item in site.nav %}
+        <li><a href="{{ item.url | relative_url }}"{% if current_path == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>

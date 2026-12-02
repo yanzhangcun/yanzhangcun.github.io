@@ -1,0 +1,14 @@
+{% if site.featured-tags %}
+  {% assign minimum = site.featured-condition-size | default: 0 %}
+  {% assign topics = site.tags | sort %}
+  <section aria-labelledby="featured-topics-title">
+    <h2 id="featured-topics-title" class="academic-sidebar-heading"><a href="{{ '/blog/' | relative_url }}">Research topics</a></h2>
+    <div class="tags">
+      {% for topic in topics %}
+        {% if topic[1].size > minimum %}
+          <a href="{{ '/blog/' | relative_url }}?topic={{ topic[0] | url_encode }}">{{ topic[0] | escape }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

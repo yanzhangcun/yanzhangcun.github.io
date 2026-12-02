@@ -29,7 +29,7 @@ layout: default
     {% endif %}
 </style>
 <header id="main-content" class="intro-header" >
-    <iframe src="{{page.iframe}}"/>
+    <iframe src="{{ page.iframe | escape }}" title="{{ page.title | escape }}"></iframe>
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
@@ -51,7 +51,6 @@ layout: default
                 </div>
             </div>
         </div>
-    </iframe>
 </header>
 
 <!-- Post Content -->

@@ -4,7 +4,6 @@ title:      Mathematics and Merchine Leaning Class
 subtitle:   Good meterial of the mathematics
 date:       2023-10-30
 author:     Zhangcun Yan
-header-img: img/poly.jpg
 catalog: 	  true
 tags:
     - Good class

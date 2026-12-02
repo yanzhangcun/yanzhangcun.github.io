@@ -4,7 +4,6 @@ title:      Research contents related to trajectory
 subtitle:   轨迹相关的研究总结
 date:       2024-09-18
 author:     Zhangcun Yan
-header-img: img/post-bg-recitewords.jpg
 catalog: false
 tags:
     - 资料总结

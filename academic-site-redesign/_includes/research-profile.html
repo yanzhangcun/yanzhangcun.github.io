@@ -1,0 +1,6 @@
+<p>I am <strong>{{ site.author | escape }}</strong>, a lecturer in the School of Traffic and Transportation Engineering at Changsha University of Science &amp; Technology. I received my Ph.D. in Transportation Engineering from Tongji University.</p>
+<ul class="academic-links" aria-label="Academic links">
+  <li><a href="{{ '/files/ebooks/Yanzc.pdf' | relative_url }}">Curriculum vitae (PDF)</a></li>
+  {% if site.google_scholar_url %}<li><a href="{{ site.google_scholar_url | escape }}">Google Scholar</a></li>{% endif %}
+  {% if site.email %}<li><a href="mailto:{{ site.email | escape }}">Email</a></li>{% endif %}
+</ul>

@@ -2,28 +2,14 @@
 layout: default
 ---
 
-<!-- Image to hack wechat -->
-<!-- <img src="/img/icon_wechat.png" width="0" height="0"> -->
-<!-- <img src="{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}" width="0" height="0"> -->
-
-<!-- Post Header -->
-<style type="text/css">
-    header.intro-header{
-        position: relative;
-        background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')
-    }
-
-    {% if page.header-mask %}
-    header.intro-header .header-mask{
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        background: rgba(0,0,0, {{ page.header-mask }});
-    }
-    {% endif %}
+<style>
+  header.intro-header { background: white; border-bottom: 1px solid #dce5ec; }
+  .intro-header .post-heading { padding: clamp(24px, 4vw, 52px) 0; color: #22322e; }
+  .intro-header .post-heading h1 { font-size: clamp(30px, 4vw, 48px); }
+  .intro-header .post-heading .subheading, .intro-header .post-heading .meta { color: #465b53; }
+  .intro-header .post-heading .tags a { color: #18584c; border-color: #76988c; }
 </style>
-<header id="main-content" class="intro-header" >
-    <div class="header-mask"></div>
+<header id="main-content" class="intro-header">
     <div class="container">
         <div class="row">
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">

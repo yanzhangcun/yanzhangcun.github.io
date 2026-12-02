@@ -4,7 +4,6 @@ title:      How to improve your English and writing
 subtitle:   some way for imporving english
 date:       2023-09-12
 author:     zhangcun yan
-header-img: img/home-bg-o.jpg
 catalog:    false
 tags:
     - News

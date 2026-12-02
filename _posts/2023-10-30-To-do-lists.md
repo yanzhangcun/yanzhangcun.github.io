@@ -4,7 +4,6 @@ title:      Notebooks some lab
 subtitle:   other lab
 date:       2023-10-08
 author:     Zhangcun Yan
-header-img: img/sunset2.png
 catalog: false
 tags:
     - plan of day

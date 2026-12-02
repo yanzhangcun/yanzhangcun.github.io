@@ -1,0 +1,28 @@
+---
+layout: page
+title: "About"
+description: "Research profile and academic experience"
+permalink: /about/
+---
+<div class="academic-prose">
+  <section>
+    <h2>Profile</h2>
+    {% include research-profile.html %}
+    <p>My research aims to improve traffic safety and mobility through high-resolution trajectory data, computer vision, causal analysis, machine learning, and intelligent control.</p>
+  </section>
+  <section>
+    <h2>Research interests</h2>
+    {% include research-interests.html %}
+  </section>
+  <section>
+    <h2>Academic experience</h2>
+    <p>I was a visiting Ph.D. student in <a href="https://n.saunier.free.fr/saunier/">Professor Nicolas Saunier’s research group</a> at Polytechnique Montréal.</p>
+  </section>
+  <section>
+    <h2>Contact</h2>
+    <ul class="academic-links">
+      <li><a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></li>
+      <li><a href="https://github.com/{{ site.github_username | escape }}">GitHub</a></li>
+    </ul>
+  </section>
+</div>

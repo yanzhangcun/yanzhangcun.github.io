@@ -4,7 +4,6 @@ title:      Dynamic Bayesian Network and peak theory
 subtitle:   Summary of causality discovery and inference
 date:       2023-11-11
 author:     zhangcun yan
-header-img: img/home-bg-o.jpg
 catalog:    summmary
 tags:
     - notebook

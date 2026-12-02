@@ -1,0 +1,22 @@
+---
+layout: default
+title: "Page Not Found"
+description: "The page you are looking for does not exist."
+header-img: "img/404-bg.jpg"
+permalink: /404.html
+---
+
+<header
+  class="intro-header page-not-found"
+  style="background-image: url('{{ page.header-img | relative_url }}');"
+>
+  <div class="container">
+    <div class="site-heading">
+      <h1>404</h1>
+      <p class="subheading">{{ page.description }}</p>
+      <a class="button-link" href="{{ '/' | relative_url }}">
+        Return Home
+      </a>
+    </div>
+  </div>
+</header>

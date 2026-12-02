@@ -4,7 +4,6 @@ title:      Academic News in Transportation
 subtitle:   Workshop, Conference and some postion in Transportation flied 
 date:       2024-03-27
 author:     Zhangcun Yan
-header-img: img/post-bg-universe.jpg
 catalog:      true
 tags:
     - information 
