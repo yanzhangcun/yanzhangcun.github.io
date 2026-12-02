@@ -7,6 +7,7 @@ author:     zhangcun yan
 catalog:    false
 tags:
     - News
+header-img: img/home-bg-o.jpg
 ---
 
 #### Listening Skill
