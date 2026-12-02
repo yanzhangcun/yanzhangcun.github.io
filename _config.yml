@@ -60,6 +60,9 @@ nav:
   - title: "Blog"
     url: "/blog/"
 
+  - title: "Resources"
+    url: "/resources/"
+
 # Jekyll build
 permalink: pretty
 paginate: 10

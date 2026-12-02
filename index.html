@@ -1,77 +1,35 @@
 ---
 layout: page
 title: "Zhangcun Yan"
-description: "AI for safer, smarter and more efficient transportation"
+description: "Transportation safety and artificial intelligence"
+academic_home: true
 ---
-
-<main class="post-list" role="main">
-
-  {% assign home_posts = paginator.posts | default: site.posts %}
-
-  {% if home_posts.size > 0 %}
-
-    {% for post in home_posts %}
-      <article class="post-preview">
-
-        <h2 class="post-title">
-          <a href="{{ post.url | relative_url }}">
-            {{ post.title }}
-          </a>
-        </h2>
-
-        {% if post.subtitle %}
-          <p class="post-subtitle">{{ post.subtitle }}</p>
-        {% endif %}
-
-        <div class="post-content-preview">
-          {{ post.excerpt
-             | default: post.content
-             | strip_html
-             | normalize_whitespace
-             | truncate: 200 }}
-        </div>
-
-        <p class="post-meta">
-          <span>
-            {{ post.author | default: site.author }}
-          </span>
-
-          <time datetime="{{ post.date | date_to_xmlschema }}">
-            {{ post.date | date: "%B %-d, %Y" }}
-          </time>
-        </p>
-
-      </article>
+{% if paginator.page > 1 %}
+  <section aria-labelledby="older-notes">
+    <h2 id="older-notes">Notes archive</h2>
+    {% for post in paginator.posts %}
+      {% include post-entry.html post=post %}
     {% endfor %}
-
-  {% else %}
-
-    <p>暂无文章。</p>
-
-  {% endif %}
-
-</main>
-
-{% if paginator and paginator.total_pages > 1 %}
-  <nav class="post-pagination" aria-label="Post pagination">
-    <ul class="pager">
-
-      {% if paginator.previous_page %}
-        <li class="previous">
-          <a href="{{ paginator.previous_page_path | relative_url }}">
-            &larr; Newer Posts
-          </a>
-        </li>
-      {% endif %}
-
-      {% if paginator.next_page %}
-        <li class="next">
-          <a href="{{ paginator.next_page_path | relative_url }}">
-            Older Posts &rarr;
-          </a>
-        </li>
-      {% endif %}
-
-    </ul>
-  </nav>
+    <p><a href="{{ '/blog/' | relative_url }}">All notes</a></p>
+  </section>
+{% else %}
+<section class="academic-profile" aria-labelledby="profile-title">
+  <div>
+    <h2 id="profile-title">Profile</h2>
+    {% include research-profile.html %}
+  </div>
+  <div>
+    <h2>Research interests</h2>
+    {% include research-interests.html %}
+  </div>
+</section>
+<section aria-labelledby="recent-title">
+  <div class="academic-section-head">
+    <h2 id="recent-title">Recent notes</h2>
+    <a href="{{ '/blog/' | relative_url }}">All notes</a>
+  </div>
+  {% for post in site.posts limit: 4 %}
+    {% include post-entry.html post=post %}
+  {% endfor %}
+</section>
 {% endif %}
