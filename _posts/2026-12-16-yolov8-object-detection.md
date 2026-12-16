@@ -4,7 +4,7 @@ title: "从标注到复核——用 YOLOv8 与 X-AnyLabeling 检测安全帽"
 slug: yolov8-object-detection
 date: 2026-12-16
 topic: "Computer Vision"
-author: Zhangcun Yan
+author: Yu Song(宋煜)
 tags: [目标检测, YOLOv8, X-AnyLabeling, ONNX]
 excerpt: "从一张公交车照片的五列标签入手，追踪 YOLOv8n 的三尺度特征和边框解码，再以安全帽检测为例，检查数据划分、ECA 对照实验和 ONNX 预标注中的常见错误。"
 ---
