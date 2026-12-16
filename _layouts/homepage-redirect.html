@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  {% if page.anchor %}{% assign anchor = page.anchor %}{% else %}{% assign anchor = page.slug | slugify | prepend: 'note-' %}{% endif %}
+  {% assign destination = '/' | relative_url | append: '#' | append: anchor %}
+  <title>{{ site.title | escape }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ destination | escape }}">
+  <script>
+    const home = new URL({{ destination | jsonify }}, location.href);
+    const topic = new URLSearchParams(location.search).get("topic");
+    if (home.hash === "#notes" && topic) home.searchParams.set("topic", topic);
+    location.replace(home);
+  </script>
+</head>
+<body><a href="{{ destination | escape }}">Continue to Zhangcun Yan’s homepage</a></body>
+</html>

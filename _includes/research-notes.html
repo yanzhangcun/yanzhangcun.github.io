@@ -1,0 +1,26 @@
+<section id="notes">
+  <h2>Research notes</h2>
+  <div class="tools" hidden>
+    <label>Topic
+      <select id="topic">
+        <option value="">All topics</option>
+        {% assign topics = site.posts | map: "topic" | compact | uniq | sort %}
+        {% for topic in topics %}<option>{{ topic | escape }}</option>{% endfor %}
+      </select>
+    </label>
+    <span id="count" role="status"></span>
+    <button type="button" id="expand">Expand all</button>
+  </div>
+  {% for post in site.posts %}
+    <details id="note-{{ post.slug | slugify }}" data-topic="{{ post.topic | escape }}" data-tags="{{ post.tags | join: '|' | escape }}">
+      <summary>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
+        <span>{{ post.title | escape }}</span>
+      </summary>
+      <div class="body">
+        <p class="byline">{{ post.author | default: site.author | escape }}{% if post.topic %} · {{ post.topic | escape }}{% endif %}</p>
+        {{ post.content }}
+      </div>
+    </details>
+  {% endfor %}
+</section>

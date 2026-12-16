@@ -1,56 +1,176 @@
 ---
-layout: default
-title: "Zhangcun Yan"
-description: "Transportation safety, mixed-traffic interactions and causal analysis"
+layout: null
+permalink: /
 ---
-{% if paginator.page > 1 %}
-<main class="academic-shell" id="main-content">
-  <h1>Notes archive</h1>
-  {% for post in paginator.posts %}{% include post-entry.html post=post %}{% endfor %}
-  <a href="{{ '/blog/' | relative_url }}">All notes</a>
-</main>
-{% else %}
-<header class="profile-band">
-  <div class="profile-wrap">
-    <h1>Zhangcun Yan</h1>
-    <p>Lecturer · School of Traffic and Transportation Engineering<br>Changsha University of Science &amp; Technology</p>
-    <ul class="profile-links">
-      <li><a href="{{ '/files/ebooks/Yanzc.pdf' | relative_url }}">Curriculum vitae</a></li>
-      <li><a href="{{ site.google_scholar_url | escape }}">Google Scholar</a></li>
-      <li><a href="mailto:{{ site.email | escape }}">Email</a></li>
-    </ul>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title | escape }} (闫章存) | Transportation Engineering</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta name="author" content="{{ site.author | escape }}">
+  <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" type="application/rss+xml" title="Research notes" href="feed.xml">
+  <link rel="stylesheet" href="assets/styles/homepage.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <script src="assets/scripts/homepage.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#profile">Skip to profile</a>
+  <div class="page" id="overview">
+    <nav class="sidebar" aria-label="On this page">
+      <div class="directory">
+        <div class="mobile-bar">
+          <a href="#profile">{{ site.title | escape }}</a>
+          <button type="button" hidden aria-controls="links" aria-expanded="false">Contents</button>
+        </div>
+        <div id="links">
+          <div class="group">
+            <strong>Zhangcun Yan</strong>
+            <a href="#profile">Home</a>
+            <a href="#research">Research</a>
+            <a href="#education">Background</a>
+          </div>
+          <div class="group">
+            <strong>Academic work</strong>
+            <a href="#publications">Publications</a>
+            <a href="#talks">Talks &amp; posters</a>
+            <a href="#service">Service</a>
+          </div>
+          <div class="group">
+            <strong>Teaching</strong>
+            <a href="#teaching">Supervision</a>
+            <a href="#resources">Learning resources</a>
+            <a href="#notes">Research notes</a>
+          </div>
+          <a class="cv" href="documents/profile/zhangcun-yan-cv-2024-01.pdf">
+            <svg width="16" height="19" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <path d="M1 1h9l5 5v12H1zM10 1v5h5M4 10h8m-8 3h6"/>
+            </svg>
+            <span>Curriculum vitae<small>PDF · January 2024</small></span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <header id="profile">
+        <img class="portrait" src="assets/images/zhangcun-yan.webp" alt="Zhangcun Yan" width="400" height="515">
+        <div class="identity">
+          <h1>Zhangcun Yan <span lang="zh-Hans">闫章存</span></h1>
+          <p class="position">Lecturer in Transportation Engineering</p>
+          <p class="affiliation">
+            <a href="https://www.csust.edu.cn/jtysgcxy/">School of Traffic and Transportation Engineering</a><br>
+            <a href="https://www.csust.edu.cn/">Changsha University of Science &amp; Technology</a>
+          </p>
+          <p class="contact"><a href="mailto:{{ site.email }}">
+            <svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.45" width="17" height="14" aria-hidden="true">
+              <rect x="1" y="1.5" width="18" height="13" rx="1.5"/><path d="m2 3 8 6 8-6"/>
+            </svg>{{ site.email }}</a></p>
+          <ul class="profiles" aria-label="Academic and professional profiles">
+            <li><a href="{{ site.google_scholar_url | escape }}">Google Scholar</a></li>
+            <li><a href="https://orcid.org/0000-0003-3588-761X">ORCID</a></li>
+            <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
+            <li><a href="{{ site.linkedin_url }}">LinkedIn</a></li>
+            <li><a href="https://www.zhihu.com/people/{{ site.zhihu_username }}">Zhihu</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <section id="research">
+        <h2>Research interests</h2>
+        <div class="research-body">
+          <div>
+            <p>I study how drivers, cyclists and pedestrians share space at urban intersections. I use computer vision to reconstruct their trajectories from roadside video and examine when an encounter becomes a traffic conflict.</p>
+            <p>My research combines causal discovery and counterfactual analysis to ask how changes in speed, turning behavior or signal timing might reduce crash risk. I am also interested in multimodal language models for traffic analysis, traffic state prediction and intelligent control.</p>
+          </div>
+          <figure>
+            <a href="documents/talks/2023-08-23-montreal-slides.pdf#page=8" aria-label="View the trajectory figure in the Montréal slides, page 8 (PDF)">
+              <img src="assets/images/longchang-changyang-trajectories.webp" width="660" height="370" alt="Reconstructed paths of road users crossing the intersection, overlaid on a frame of traffic video.">
+            </a>
+            <figcaption>Traffic trajectories at the Longchang–Changyang intersection, Shanghai.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Experience &amp; education</h2>
+        <dl class="rows">
+          <dt>Present</dt>
+          <dd><strong>Lecturer</strong>, Changsha University of Science &amp; Technology, China</dd>
+          <dt>2023–2024</dt>
+          <dd><strong>Visiting Ph.D. student</strong>, Polytechnique Montréal<br>
+            <span class="detail"><a href="https://n.saunier.free.fr/saunier/">Prof. Nicolas Saunier’s research group</a> · China Scholarship Council</span>
+          </dd>
+          <dt>2019 cohort</dt>
+          <dd><strong>Ph.D. in Transportation Engineering</strong>, Tongji University · <a href="https://tops.tongji.edu.cn/info/1134/2391.htm">TOPS</a></dd>
+          <dt>2018–2019</dt>
+          <dd><strong>Traffic Engineer</strong>, Shenzhen Urban Transport Planning Center</dd>
+          <dt>2015–2018</dt>
+          <dd><strong>M.S. in Transportation Engineering</strong>, Southwest Jiaotong University</dd>
+          <dt>2011–2015</dt>
+          <dd><strong>B.S. in Transportation</strong>, Ningbo University of Technology</dd>
+        </dl>
+      </section>
+
+      {% include selected-publications.html %}
+
+      <section id="talks">
+        <h2>Talks &amp; posters</h2>
+        <p class="talk-title">Investigating and Modeling Motorized and Non-Motorized Interaction Behavior in Shared Spaces of Intersections</p>
+        <dl class="rows">
+          <dt><time datetime="2024-01-09">9 Jan 2024</time></dt>
+          <dd>Transportation Research Board Annual Meeting, Washington, DC<br>
+            <span class="detail">TRBAM-24-06090 · Board B785 · <a href="documents/talks/2024-01-09-trb-poster.pdf">Poster (PDF)</a></span>
+          </dd>
+          <dt><time datetime="2023-08-23">23 Aug 2023</time></dt>
+          <dd>Polytechnique Montréal, Montréal, Canada · <a href="documents/talks/2023-08-23-montreal-slides.pdf">Slides (PDF)</a></dd>
+        </dl>
+      </section>
+
+      <section id="service">
+        <h2>Academic service</h2>
+        <p>I have reviewed manuscripts for <em>IEEE Transactions on Intelligent Transportation Systems</em> and the <em>Journal of Transportation Engineering</em>.</p>
+      </section>
+
+      <section id="teaching">
+        <h2>Teaching &amp; supervision</h2>
+        <dl class="rows teaching" lang="zh-Hans">
+          <dt>研究生指导</dt>
+          <dd><a href="documents/teaching/car-following-models.pdf">车辆跟驰模型梳理（PDF）</a> <span class="detail">刘芸江整理</span></dd>
+          <dt>本科生指导</dt>
+          <dd>课程学习、学科竞赛与科研训练的参考资料见下方课程与研究笔记。</dd>
+        </dl>
+      </section>
+
+      <section id="resources">
+        <h2>Learning resources</h2>
+        <dl class="rows resources">
+          <dt>Courses</dt>
+          <dd><a href="https://math.mit.edu/~gs/learningfromdata/#top">Linear Algebra and Learning from Data</a> · Gilbert Strang<br>
+            <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU">Machine Learning</a> · Andrew Ng</dd>
+          <dt>Mathematics</dt>
+          <dd><a href="https://www.cs.toronto.edu/~duvenaud/cookbook/">The Kernel Cookbook</a> · Choosing covariance functions<br>
+            <a href="https://www.bilibili.com/video/BV1L54y1F7ry/">Become a Linear Algebra Master</a> · <span lang="zh-Hans">线性代数视频课程</span></dd>
+          <dt>Traffic flow</dt>
+          <dd><em>Traffic Flow Dynamics: Data, Models and Simulation</em><br>Martin Treiber and Arne Kesting</dd>
+          <dt>Computer vision</dt>
+          <dd><a href="https://github.com/neozhaoliang/visual-vehicle-behavier-analyzer">Vehicle tracking with YOLOv3 and SORT</a> ·
+            <a href="https://github.com/roboflow/supervision">Supervision</a> ·
+            <a href="https://github.com/Fafa-DL/Awesome-Backbones">Awesome Backbones</a></dd>
+          <dt>Code &amp; data</dt>
+          <dd><a href="https://www.kaggle.com/code/">Kaggle Code</a> · <a href="https://github.com/">GitHub</a></dd>
+        </dl>
+      </section>
+
+      {% include research-notes.html %}
+      <footer>
+        <span>© {{ site.time | date: '%Y' }} Zhangcun Yan</span>
+        <a href="#profile">Back to top ↑</a>
+      </footer>
+    </main>
   </div>
-</header>
-<main id="main-content" class="profile-wrap profile-body">
-  <aside><nav aria-label="On this page">
-    <a href="#overview">Overview</a>
-    <a href="#research">Research</a>
-    <a href="#notes">Recent notes</a>
-  </nav></aside>
-  <div>
-    <section id="overview">
-      <h2>Overview</h2>
-      <p>I study traffic safety and mobility using high-resolution trajectory data, computer vision, and causal analysis. I received my Ph.D. in Transportation Engineering from Tongji University and was a visiting Ph.D. student in <a href="https://n.saunier.free.fr/saunier/">Nicolas Saunier’s research group</a> at Polytechnique Montréal.</p>
-    </section>
-    <section id="research">
-      <h2>Research directions</h2>
-      <article><h3>Traffic safety and mixed-traffic interactions</h3>
-        <p>My work examines how motorized and non-motorized road users interact at intersections, with an emphasis on modeling behavior and identifying safety risks.</p>
-        <p class="research-record"><span>Conference presentation · TRB 2024</span><a href="{{ '/files/TRB_2024_01_09.pdf' | relative_url }}">Investigating and Modeling Motorized and Non-Motorized Interaction Behavior in Shared Spaces of Intersections</a></p>
-      </article>
-      <article><h3>Causal discovery and counterfactual reasoning</h3>
-        <p>I am interested in using causal methods to understand relationships in transportation data and assess how outcomes might change under different conditions.</p>
-      </article>
-      <article><h3>Multimodal AI and intelligent traffic control</h3>
-        <p>My interests include multimodal language models for transportation, traffic state prediction, and intelligent control.</p>
-      </article>
-    </section>
-    <section id="notes">
-      <div class="academic-section-head"><h2>Recent notes</h2><a href="{{ '/blog/' | relative_url }}">All notes</a></div>
-      {% for post in site.posts limit: 3 %}
-        {% include post-entry.html post=post %}
-      {% endfor %}
-    </section>
-  </div>
-</main>
-{% endif %}
+</body>
+</html>
