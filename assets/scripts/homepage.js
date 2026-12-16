@@ -46,6 +46,43 @@
   window.addEventListener("scroll", markSection, { passive: true });
   window.addEventListener("resize", markSection);
 
+  // Keep the 640 px table usable without scripts and in the RSS feed.
+  const grids = document.getElementById("yolo-grids");
+  if (grids) {
+    const table = grids.querySelector("table");
+    const size = table.caption.querySelector("span");
+    const total = table.tFoot.querySelector("td");
+    const control = document.createElement("label");
+    const input = document.createElement("input");
+    Object.assign(input, { type: "range", min: "320", max: "1280", step: "32", value: "640" });
+    const reset = document.createElement("button");
+    reset.type = "button";
+    reset.textContent = "恢复 640";
+    control.append("输入边长", input);
+    const controls = document.createElement("div");
+    controls.append(control, reset);
+    grids.prepend(controls);
+
+    function updateGrids() {
+      size.textContent = input.value;
+      let count = 0;
+      for (const row of table.tBodies[0].rows) {
+        const side = input.valueAsNumber / Number(row.cells[1].textContent);
+        row.cells[2].textContent = side + " × " + side;
+        row.cells[3].textContent = side * side;
+        count += side * side;
+      }
+      total.textContent = count;
+      input.setAttribute("aria-valuetext", input.value + " 像素，" + count + " 个候选位置");
+    }
+    input.addEventListener("input", updateGrids);
+    reset.addEventListener("click", () => {
+      input.value = "640";
+      updateGrids();
+    });
+    updateGrids();
+  }
+
   const notes = Array.from(document.querySelectorAll("#notes details"));
   const topic = document.getElementById("topic");
   const count = document.getElementById("count");
@@ -72,12 +109,18 @@
   }
   function followBookmark() {
     const target = document.getElementById(location.hash.slice(1));
-    if (notes.includes(target)) {
-      if (target.hidden) {
+    const note = target?.closest("#notes details");
+    if (note) {
+      if (note.hidden) {
         topic.value = "";
         filter();
+        if (location.protocol !== "file:") {
+          const url = new URL(location.href);
+          url.searchParams.delete("topic");
+          history.replaceState(null, "", url);
+        }
       }
-      target.open = true;
+      note.open = true;
       target.scrollIntoView();
     }
     markSection();

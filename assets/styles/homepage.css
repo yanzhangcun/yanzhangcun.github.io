@@ -240,3 +240,65 @@ footer { display: flex; justify-content: space-between; margin-top: 1.9rem; padd
   .papers li, dd, figure, #profile { break-inside: avoid; }
   summary { grid-template-columns: 7em 1fr; }
 }
+
+/* Long-form illustrated notes */
+.vision-note { margin-top: .85rem; line-height: 1.85; }
+#note-yolov8-object-detection summary span { text-wrap: balance; }
+.vision-note h4 {
+  font-size: 1.14rem;
+  line-height: 1.5;
+  margin: 1.7rem 0 .65rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
+  color: var(--blue);
+}
+.vision-note p + p, .vision-note ol + p, .vision-note ul + p { margin-top: .8rem; }
+.vision-note :not(pre) > code { background: var(--paper); padding: .07em .2em; }
+.vision-note pre { line-height: 1.45; border-left: 3px solid var(--line); }
+.vision-note .highlight :is(.k, .kn, .ow) { color: #703276; font-weight: bold; }
+.vision-note .highlight :is(.nf, .na, .nc, .nb) { color: #185a95; }
+.vision-note .highlight :is(.s, .sa) { color: #15614a; }
+.vision-note .highlight :is(.mi, .m) { color: #94420d; }
+.vision-note .highlight .c1 { color: var(--muted); }
+.vision-note figure { margin: 1.2rem auto; max-width: 100%; }
+.vision-note figure a { cursor: zoom-in; }
+.vision-note figcaption { line-height: 1.65; margin-top: .5rem; }
+.vision-note .vision-credit {
+  margin-top: 1.5rem;
+  padding-top: .7rem;
+  border-top: 1px solid var(--line);
+  font: .82rem/1.7 var(--sans);
+  color: var(--muted);
+}
+.vision-index {
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem 1rem;
+  font: .9rem/1.6 var(--sans);
+}
+@media (max-width: 575px) {
+  .vision-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem .3rem; }
+}
+@media (max-width: 350px) {
+  .vision-index { font-size: .82rem; }
+}
+#yolo-grids {
+  margin: 1.1rem auto;
+  max-width: 34rem;
+  font: .87rem/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+#yolo-grids > div { display: flex; align-items: center; gap: .7rem; }
+#yolo-grids label { flex: 1; min-width: 0; display: flex; align-items: center; gap: .7rem; }
+#yolo-grids input { min-width: 0; flex: 1; accent-color: var(--blue); cursor: pointer; }
+#yolo-grids table { width: 100%; border-collapse: collapse; text-align: right; }
+#yolo-grids caption { text-align: left; padding: .55rem 0; color: var(--blue); }
+#yolo-grids th, #yolo-grids td { text-align: inherit; padding: .3em .4em; border-bottom: 1px solid #dce5ed; }
+#yolo-grids th:first-child { text-align: left; }
+#yolo-grids thead, #yolo-grids tfoot { color: var(--blue); background: var(--paper); font-weight: 600; }
+@media print {
+  .vision-index, #yolo-grids > div { display: none; }
+  .vision-note pre { white-space: pre-wrap; }
+  #yolo-grids { break-inside: avoid; }
+}
