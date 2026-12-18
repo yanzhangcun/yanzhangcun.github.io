@@ -1,0 +1,53 @@
+#progress{position:absolute;bottom:-1px;width:100%;height:3px;background:#53edff;transform-origin:left;transform:scaleX(0)}
+.reader{width:min(94%,932px);margin:22px auto;padding:30px clamp(20px,4vw,58px);background:white;border-radius:13px;overflow-wrap:anywhere}
+.reader h1{font-size:clamp(27px,3vw,37px);line-height:1.45;text-wrap:balance}
+.byline{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;font-size:16px;color:var(--muted);margin-bottom:16px}
+.byline a{background:#e8f2ff;color:var(--blue);padding:4px 11px;border-radius:5px}
+.subtitle{color:var(--muted);margin-top:10px;font-size:19px}
+.body{font-size:18px;line-height:1.8;border-top:1px solid var(--line);margin-top:28px;padding-top:8px}
+.body p{margin:1em 0}
+.body h4,.body h3,.body h2{line-height:1.5;font-size:23px;color:var(--ink);margin:2em 0 .65em}
+.body>h4:first-child{margin-top:1.3em}
+.body ul,.body ol{padding-left:1.35em}
+.body li{margin-block:.5em}
+.body li::marker{color:var(--muted)}
+.body a{color:var(--blue);text-decoration:underline;text-decoration-color:#b9d4f3;text-underline-offset:4px}
+.body a:hover{color:#0b4690;text-decoration-color:currentColor}
+.body figure{margin:30px 0}
+.body figure img{cursor:zoom-in;border:1px solid var(--line)}
+.body figcaption{line-height:1.75}
+.body pre{padding:18px 22px;overflow-x:auto;background:#152e4c;color:#f4f7ff;border-radius:9px;line-height:1.55}
+.body code{font-family:Consolas,monospace;font-size:.89em}
+.body :not(pre)>code{background:#eff4fb;padding:.1em .25em;border-radius:3px}
+.body blockquote{border-left:3px solid #a6c8f1;margin:1em 0;padding-left:16px}
+.vision-index{display:grid;grid-template-columns:repeat(3,1fr);background:var(--pale);padding:18px 20px;gap:9px;font-size:16px;border-radius:9px;margin-top:26px}
+.vision-index a{text-decoration:none}
+.vision-credit{color:var(--muted);font-size:16px}
+#yolo-grids{width:min(100%,580px);margin:2em auto;font-size:16px;font-variant-numeric:tabular-nums}
+#yolo-grids>div,#yolo-grids label{display:flex;align-items:center;gap:14px}
+#yolo-grids label,#yolo-grids input{min-width:0;flex:1;accent-color:var(--blue)}
+#yolo-grids button{color:var(--blue)}
+table{width:100%;text-align:right;border-collapse:collapse}
+caption{text-align:left;color:var(--blue);padding:10px 0}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+tfoot,thead{color:var(--blue);background:var(--pale)}
+.next{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;display:flex;gap:8%;justify-content:space-between}
+.next a{max-width:46%;font-size:16px}
+.next a.older{margin-left:auto;text-align:right}
+.next small{display:flex;align-items:center;color:var(--muted);gap:6px;margin-bottom:7px}
+.next a.older small{justify-content:flex-end}
+footer{background:transparent}
+@media(max-width:620px){
+ .reader{padding:22px 16px;margin:12px auto}
+ .body{font-size:17px}
+ .body h4,.body h3{font-size:20px}
+ .body pre{padding:14px}
+ .vision-index{grid-template-columns:1fr 1fr;font-size:16px;padding:14px;gap:5px}
+ .byline,.byline time{font-size:13px}
+ .byline{gap:5px 9px}
+ .bar .link{gap:0}
+ th,td{padding:4px}
+ #yolo-grids{font-size:16px}
+}
+@media print{.bar,footer,.next,#yolo-grids>div{display:none}.reader{width:100%}.body pre{color:black;white-space:pre-wrap}.body figure{break-inside:avoid}}

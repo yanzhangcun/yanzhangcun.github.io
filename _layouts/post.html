@@ -1,4 +1,44 @@
 ---
-layout: homepage-redirect
+layout: null
 ---
-{% comment %}The homepage displays post.content. Keep the original address as a bookmark.{% endcomment %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% assign title_cn = site.data.notes.titles[page.slug] | default: page.title %}
+  <title>{{ title_cn | escape }} · {{ page.author | default: site.author | escape }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/images/mark.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/styles/homepage.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/styles/reader.css' | relative_url }}">
+  <script defer src="{{ '/assets/scripts/reader.js' | relative_url }}"></script>
+</head>
+<body id="top">
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/mark.svg' | relative_url }}" width="37" height="34" alt="">Zhangcun Yan</a>
+      <a class="link" href="{{ '/' | relative_url }}#notes">← 研究笔记</a>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <main class="reader" id="note-{{ page.slug | slugify }}">
+    <div class="byline">
+      {% if page.topic %}<a href="{{ '/' | relative_url }}?topic={{ page.topic | url_encode }}#notes">{{ site.data.notes.topics[page.topic] | default: page.topic | escape }}</a>{% endif %}
+      <time>{{ page.date | date: '%Y.%m.%d' }}</time><span>{{ page.author | default: site.author | escape }}</span>
+    </div>
+    <h1>{{ title_cn | escape }}</h1>
+    {% if title_cn != page.title %}<p class="subtitle" lang="en">{{ page.title | escape }}</p>{% endif %}
+    {% assign documents = '/documents/' | relative_url | prepend: 'href="' %}
+    {% assign images = '/assets/images/' | relative_url %}
+    {% assign image_src = images | prepend: 'src="' %}
+    {% assign image_href = images | prepend: 'href="' %}
+    <div class="body">{{ content | replace: 'href="documents/', documents | replace: 'src="assets/images/', image_src | replace: 'href="assets/images/', image_href }}</div>
+    <nav class="next">
+      {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>← 上一篇</small>{{ site.data.notes.titles[page.next.slug] | default: page.next.title | escape }}</a>{% endif %}
+      {% if page.previous %}<a class="older" href="{{ page.previous.url | relative_url }}"><small>下一篇 →</small>{{ site.data.notes.titles[page.previous.slug] | default: page.previous.title | escape }}</a>{% endif %}
+    </nav>
+  </main>
+  {% include footer.html %}
+</body>
+</html>

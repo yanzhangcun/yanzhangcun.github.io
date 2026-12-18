@@ -1,0 +1,26 @@
+{
+  "topics": {
+    "Computer Vision": "计算机视觉",
+    "Transportation": "交通工程",
+    "Methods": "研究方法",
+    "Data & tools": "数据与工具",
+    "Study skills": "学习方法"
+  },
+  "titles": {
+    "good-book-summary": "机器学习与因果推断书单",
+    "Learn-english": "英语听力、发音与学术写作",
+    "Visual-time-spatial-data": "公共自行车系统与共享单车数据",
+    "To-do-lists": "研究团队、奖学金与学术资源",
+    "anomaly-detection": "时间序列与车辆运动中的异常检测",
+    "Mathmatic-Course": "数学与机器学习课程",
+    "Bayesian-causality-inference": "贝叶斯网络、因果发现与极值理论",
+    "Geographically_analysis": "地理分析、回归与可视化",
+    "good_tools-turtor": "Git、Colab 与 SHAP 模型解释",
+    "Data_twins_intersection": "交叉口数字孪生",
+    "Dataset-time-Space": "空间数据分析与开放数据集",
+    "News_in_Transportation": "交通领域的学术研讨会与研究团队",
+    "Resource_related_to_traffic": "交通仿真、安全分析与开放数据集",
+    "Resource_related_to_trajectory": "交通轨迹提取、跟踪与预测",
+    "Data-Science-study": "数据科学学习计划"
+  }
+}

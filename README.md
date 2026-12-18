@@ -1,6 +1,6 @@
 # Zhangcun Yan (闫章存)
 
-[个人主页](https://yanzhangcun.github.io/) 使用 Jekyll 生成。主要内容在首页，目录和研究笔记在页内打开。
+[个人主页](https://yanzhangcun.github.io/) 使用 Jekyll 生成。首页展示个人信息、学生获奖、软件著作权、团队成员、研究笔记、论文、个人经历与教学资源。点击笔记标题在新标签页打开全文。
 
 ## 目录说明
 
@@ -9,16 +9,26 @@
 | `index.html` | 个人信息、研究介绍、教育和工作经历、报告、教学资源及页内目录 |
 | `_config.yml` | 网站地址、邮箱、个人学术账号和构建设置 |
 | `_includes/selected-publications.html` | 期刊论文和预印本 |
-| `_includes/research-notes.html` | 笔记列表、主题筛选及正文 |
+| `_includes/research-notes.html` | 笔记索引、主题筛选和独立阅读页链接 |
 | `_posts/` | 已发布的 Markdown 笔记 |
 | `_drafts/` | 未发布的草稿，常规构建时忽略 |
 | `assets/images/` | 照片、研究配图和站点图标 |
 | `assets/styles/homepage.css` | 主页、移动端和打印样式 |
-| `assets/scripts/homepage.js` | 目录定位、主题筛选和笔记展开 |
+| `assets/scripts/homepage.js` | 导航定位、语言切换、证书详情和笔记搜索 |
 | `documents/` | 简历、学术报告、教学资料和分类阅读材料 |
-| `redirects/`、`_layouts/` | 原有栏目与文章的跳转文件和模板 |
+| `redirects/`、`_layouts/` | 原有栏目的跳转文件和独立文章模板 |
 | `_data/document-redirects.json` | 以前的 PDF 路径与新下载路径对照 |
 | `404.html`、`feed.xml` | 失效网址处理和 RSS 订阅 |
+
+## 更新成果与团队
+
+编辑 `_data/achievements.json`。数组顺序决定首页展示顺序。证书原件有学生姓名、证书编号和二维码等信息，公开发布时请确认适宜公开。
+
+- `members` 是团队成员名单。每人填写 `name` 和 `en`。
+- `awards` 每项对应一条竞赛结果，日期保留到证书提供的精度。将原件放进 `documents/awards/`，在 `file` 中填文件名。多份原件用 `extra`、`label` 和 `label_en` 补充。PDF 的预览图放进 `assets/images/`，在 `preview` 中填文件名。
+- `software` 每条对应一份计算机软件著作权登记证书。展示名和简介可简写。详情中的全名、著作权人、版本、日期及登记号与证书一致。原件放进 `documents/software/项目id.pdf`，预览图放进 `assets/images/项目id.webp`。
+- 页面结构见 `_includes/achievements.html` 和 `_includes/team.html`。两类成果的详情都支持打开原件。
+- 研究笔记的中英文标题和主题映射在 `_data/notes.json`，以文章的 `slug` 为键。没有译名时自动使用原题。阅读页使用 `_layouts/post.html` 和 `assets/styles/reader.css`，交互表格使用 `assets/scripts/reader.js`。
 
 ## 添加笔记
 
@@ -46,8 +56,7 @@ topic: "Transportation"
 
 ## 本地检查
 
-安装 Jekyll 3.10 后，在仓库根目录运行 `jekyll serve`。检查主页、笔记展开、报告下载和旧文章地址。正式构建使用 `jekyll build`。
-
+安装 Jekyll 3.10 后，在仓库根目录运行 `jekyll serve`。检查首页、成果与证书原件、独立笔记页、原有书签、RSS、报告下载和移动端菜单。正式构建使用 `jekyll build`。
 
 ## 致谢
 

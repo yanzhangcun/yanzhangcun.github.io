@@ -5,7 +5,7 @@ description: >-
   Research on traffic safety, road user interactions, trajectory reconstruction
   and causal analysis at urban intersections.
 email: "zy221418@gmail.com"
-lang: en
+lang: zh-CN
 timezone: Asia/Shanghai
 url: "https://yanzhangcun.github.io"
 baseurl: ""
@@ -14,7 +14,7 @@ zhihu_username: "南麓小徒"
 google_scholar_url: "https://scholar.google.com/citations?user=HLqAFl0AAAAJ&hl=en"
 linkedin_url: "https://www.linkedin.com/in/zhangcun-yan-7aa842250/"
 
-# Posts provide the note bodies on the homepage. Their old URLs are redirects only.
+# The note reader keeps the original pretty permalinks.
 permalink: pretty
 markdown: kramdown
 kramdown:

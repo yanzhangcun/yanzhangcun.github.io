@@ -19,10 +19,11 @@ layout: null
     {% assign images = '/assets/images/' | absolute_url %}
     {% assign image_src = images | prepend: 'src="' %}
     {% assign image_href = images | prepend: 'href="' %}
-    {% assign bookmark = '/' | absolute_url | append: '#' | prepend: 'href="' %}
     {% assign feed_posts = site.posts | where_exp: "post", "post.sitemap != false" %}
     {% for post in feed_posts limit:10 %}
-    {% assign post_url = post.slug | slugify | prepend: '/#note-' | prepend: site.baseurl | prepend: site.url %}
+    {% assign post_url = post.url | absolute_url %}
+    {% assign bookmark = post_url | append: '#' | prepend: 'href="' %}
+    {% assign original_guid = post.slug | slugify | prepend: '/#note-' | prepend: site.baseurl | prepend: site.url %}
     <item>
       <title>{{ post.title | xml_escape }}</title>
       <description>
@@ -36,7 +37,7 @@ layout: null
       <lastBuildDate>{{ post.last_modified_at | date_to_rfc822 }}</lastBuildDate>
       {% endif %}
       <link>{{ post_url }}</link>
-      <guid isPermaLink="true">{{ post_url }}</guid>
+      <guid isPermaLink="true">{{ original_guid }}</guid>
       {% if post.author or site.author %}
       <author>{{ site.email }} ({{ post.author | default: site.author | xml_escape }})</author>
       {% endif %}

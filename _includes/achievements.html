@@ -1,0 +1,76 @@
+{% assign records = site.data.achievements %}
+<section id="news">
+  <div class="heading">
+    <h2><span data-zh="学生获奖" data-en="Student awards">学生获奖</span></h2>
+    <button class="link" data-open="archive"><span data-zh="全部动态" data-en="All news">全部动态</span> <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="news-list">
+    {% for a in records.awards %}
+    <a class="news-item" href="documents/awards/{{ a.file }}" target="_blank" rel="noopener" data-open="award-{{ a.id }}" data-kind="award">
+      <time>{{ a.date }}</time>
+      <span class="story" data-zh="{{ a.name | escape }}" data-en="{{ a.en | escape }}">{{ a.name | escape }}</span>
+      <span class="prize{% if a.prize == '一等奖' %} first{% endif %}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v6c0 4-2.5 6-5 6s-5-2-5-6ZM7 5H2c0 5 3 7 6 7m9-7h5c0 5-3 7-6 7m-4 3v6m-5 0h10"/></svg><span data-zh="{{ a.prize }}" data-en="{{ a.rank }}">{{ a.prize }}</span></span>
+    </a>
+    <template id="award-{{ a.id }}">
+      <div class="kicker"><time>{{ a.date }}</time><span data-zh="{{ a.prize }}" data-en="{{ a.rank }}">{{ a.prize }}</span></div>
+      <h2>{{ a.event | escape }}</h2>
+      <p>{{ a.work | escape }}</p>
+      {% if a.number %}<p class="serial"><span data-zh="证书编号" data-en="Certificate">证书编号</span> {{ a.number }}</p>{% endif %}
+      <div class="proof-links">
+        <a href="documents/awards/{{ a.file }}" target="_blank" rel="noopener" class="link"><span data-zh="查看证书原件" data-en="Original certificate">查看证书原件</span> ↗</a>
+        {% if a.extra %}<a href="documents/awards/{{ a.extra }}" class="link" target="_blank" rel="noopener"><span data-zh="{{ a.label }}" data-en="{{ a.label_en }}">{{ a.label }}</span> ↗</a>{% endif %}
+      </div>
+      <a href="documents/awards/{{ a.file }}" target="_blank" rel="noopener" class="proof"><img src="{% if a.preview %}assets/images/{{ a.preview }}{% else %}documents/awards/{{ a.file }}{% endif %}" alt="{{ a.name | escape }}{{ a.prize }}证书"></a>
+    </template>
+    {% endfor %}
+  </div>
+</section>
+<section id="software">
+  <div class="heading">
+    <h2><span data-zh="自研软件与系统" data-en="Software & systems">自研软件与系统</span></h2>
+    <span class="registry" data-zh="软件著作权登记" data-en="Registered software">软件著作权登记</span>
+  </div>
+  <div class="projects">
+    {% for p in records.software %}
+    <a class="project" data-open="software-{{ p.id }}" href="documents/software/{{ p.id }}.pdf" target="_blank" rel="noopener">
+      <img src="assets/images/{{ p.id }}.webp" alt="{{ p.name }}登记证书" class="cover">
+      <span class="caption">
+        <strong data-zh="{{ p.name }}" data-en="{{ p.en }}">{{ p.name }}</strong>
+        <span data-zh="{{ p.summary }}" data-en="{{ p.description }}">{{ p.summary }}</span>
+      </span>
+      <span class="reg"><span>{{ p.number }}</span><span class="link"><span data-zh="查看证书" data-en="Certificate">查看证书</span> ↗</span></span>
+    </a>
+    <template id="software-{{ p.id }}">
+      <div class="kicker"><span data-zh="计算机软件著作权登记" data-en="Software copyright registration">计算机软件著作权登记</span> {{ p.version }}</div>
+      <h2>{{ p.title | escape }}</h2>
+      <dl>
+        <dt data-zh="登记号" data-en="Registration">登记号</dt><dd>{{ p.number }}</dd>
+        <dt data-zh="登记日期" data-en="Registered">登记日期</dt><dd>{{ p.date }}</dd>
+        <dt data-zh="著作权人" data-en="Rightsholders">著作权人</dt><dd>{{ p.owners }}</dd>
+      </dl>
+      <div class="proof-links"><a class="link" href="documents/software/{{ p.id }}.pdf" target="_blank" rel="noopener"><span data-zh="查看登记证书（PDF）" data-en="View certificate (PDF)">查看登记证书（PDF）</span> ↗</a></div>
+      <a href="documents/software/{{ p.id }}.pdf" class="proof" target="_blank" rel="noopener"><img src="assets/images/{{ p.id }}.webp" alt="{{ p.name }}软件著作权登记证书"></a>
+    </template>
+    {% endfor %}
+  </div>
+</section>
+<template id="archive">
+  <h2 data-zh="全部动态" data-en="All news">全部动态</h2>
+  <div class="tabs" id="filters">
+    <button data-filter="" data-zh="全部" data-en="All">全部</button>
+    <button data-filter="award" data-zh="学生获奖" data-en="Awards">学生获奖</button>
+    <button data-filter="software" data-zh="软件著作权" data-en="Software">软件著作权</button>
+    <button data-filter="note" data-zh="研究笔记" data-en="Notes">研究笔记</button>
+    <button data-filter="paper" data-zh="论文" data-en="Papers">论文</button>
+  </div>
+  <div class="news-list">
+    {% for item in records.software %}
+    <button class="news-item" data-kind="software" data-open="software-{{ item.id }}"><time>{{ item.date }}</time><span data-zh="{{ item.name }}完成软件著作权登记" data-en="{{ item.en }} · Copyright registered">{{ item.name }}完成软件著作权登记</span></button>
+    {% endfor %}
+    {% for note in site.posts limit:3 %}
+    <a class="news-item" data-kind="note" href="{{ note.url | relative_url }}" target="_blank" rel="noopener"><time>{{ note.date | date: '%Y.%m.%d' }}</time><span data-zh="{{ site.data.notes.titles[note.slug] | default: note.title | escape }}" data-en="{{ note.title | escape }}">{{ note.title | escape }}</span></a>
+    {% endfor %}
+    <a class="news-item" data-kind="paper" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6638065" target="_blank" rel="noopener"><time>2026</time><span data-zh="混合交通流碰撞风险演化研究预印本" data-en="Preprint on crash risk in mixed traffic">混合交通流碰撞风险演化研究预印本</span></a>
+    <a class="news-item" data-kind="paper" href="https://arxiv.org/abs/2503.23365" target="_blank" rel="noopener"><time>2025</time><span data-zh="OnSiteVRU 高密度弱势交通参与者轨迹数据集" data-en="OnSiteVRU trajectory dataset for vulnerable road users">OnSiteVRU 高密度弱势交通参与者轨迹数据集</span></a>
+  </div>
+</template>

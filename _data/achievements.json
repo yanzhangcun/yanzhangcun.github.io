@@ -1,0 +1,116 @@
+{
+  "members": [
+    {
+      "name": "宋煜",
+      "en": "Yu Song"
+    },
+    {
+      "name": "许航",
+      "en": "Hang Xu"
+    }
+  ],
+  "awards": [
+    {
+      "id": "innovation-campus",
+      "date": "2026.09",
+      "name": "中国国际大学生创新大赛 · 校赛",
+      "en": "China International College Students’ Innovation Competition · University round",
+      "prize": "三等奖",
+      "rank": "3rd prize",
+      "event": "长沙理工大学中国国际大学生创新大赛（2026）· 高教主赛道本科生创意组",
+      "work": "驭安 Drive Safe——复杂场景驾驶风险智能预警解决方案——赋能高阶辅助驾驶与存量车安全升级",
+      "file": "innovation-campus.jpg",
+      "extra": "innovation-campus-small.jpg",
+      "label": "标准图",
+      "label_en": "Standard image"
+    },
+    {
+      "id": "design",
+      "date": "2026.06",
+      "name": "中国大学生计算机设计大赛 · 中南地区赛",
+      "en": "Chinese Collegiate Computing Competition · Central South region",
+      "prize": "一等奖",
+      "rank": "1st prize",
+      "event": "第十九届中国大学生计算机设计大赛中南地区赛",
+      "work": "智驭安 DriveSafe——纯视觉多因子风险场驱动的智能驾驶风险预警系统",
+      "number": "ZN202611007",
+      "file": "design-central-south.jpg"
+    },
+    {
+      "id": "transport",
+      "date": "2026.04",
+      "name": "全国大学生交通运输科技大赛 · 校赛",
+      "en": "Transport Science & Technology Competition · University round",
+      "prize": "二等奖",
+      "rank": "2nd prize",
+      "event": "长沙理工大学第二十一届全国大学生交通运输科技大赛校赛",
+      "work": "驭安 DriveSafe——面向 L3 级智能驾驶的人机共驾风险感知与可视化预警平台",
+      "file": "transport-campus.jpg",
+      "extra": "transport-campus.pdf",
+      "label": "证书 PDF",
+      "label_en": "PDF copy"
+    },
+    {
+      "id": "innovation-college",
+      "date": "2026.04",
+      "name": "中国国际大学生创新大赛 · 交通学院选拔赛",
+      "en": "China International College Students’ Innovation Competition · School round",
+      "prize": "三等奖",
+      "rank": "3rd prize",
+      "event": "2026 年长沙理工大学中国国际大学生创新大赛交通学院选拔赛",
+      "work": "驭安 DriveSafe－基于纯视觉多因素融合驾驶风险感知与精准预警系统",
+      "file": "innovation-college.jpg"
+    },
+    {
+      "id": "onsite",
+      "date": "2026",
+      "name": "OnSite 自动驾驶算法挑战赛 · 3DGS 赛道",
+      "en": "OnSite Autonomous Driving Challenge · Passenger car 3DGS track",
+      "prize": "第七名",
+      "rank": "7th place",
+      "event": "第四届 OnSite 自动驾驶算法挑战赛",
+      "work": "乘用车行车 3DGS 赛道",
+      "number": "OS-A-2026004-007",
+      "file": "onsite-3dgs.pdf",
+      "preview": "onsite.webp"
+    }
+  ],
+  "software": [
+    {
+      "id": "drivesafe",
+      "name": "驭安 DriveSafe",
+      "en": "DriveSafe",
+      "summary": "车辆测距与风险预警",
+      "description": "Vehicle ranging and risk alerts",
+      "title": "驭安DriveSafe——基于多目标检测与视觉感知的车辆测距与风险预警平台",
+      "owners": "闫章存、董淑慧、郭晓峰",
+      "number": "2026SR0597489",
+      "date": "2026.05.11",
+      "version": "V1.0"
+    },
+    {
+      "id": "antu-vision",
+      "name": "安途智视 AnTu Vision",
+      "en": "AnTu Vision",
+      "summary": "路面状况识别与驾驶安全预警",
+      "description": "Road condition recognition and alerts",
+      "title": "安途智视 AnTu Vision——车辆路面状况识别与驾驶安全预警系统",
+      "owners": "吴佳程、曾欧军、朱麒麟、郭恩昊、闫章存",
+      "number": "2026SR0874071",
+      "date": "2026.08.26",
+      "version": "V1.0"
+    },
+    {
+      "id": "pothole-3d",
+      "name": "车辆主动安全预警平台",
+      "en": "Active safety alerts",
+      "summary": "三维检测与路面坑洼识别",
+      "description": "3D detection and pothole recognition",
+      "title": "基于三维检测与路面坑洼识别的车辆主动安全预警平台",
+      "owners": "董淑慧、田嘉明、闫章存、肖启豪、戴文瀚",
+      "number": "2026SR1224966",
+      "date": "2026.11.23",
+      "version": "V1.0"
+    }
+  ]
+}

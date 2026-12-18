@@ -2,57 +2,58 @@
 layout: null
 permalink: /
 ---
+
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title | escape }} (闫章存) | Transportation Engineering</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{ site.description | escape }}">
   <meta name="author" content="{{ site.author | escape }}">
   <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
   <link rel="canonical" href="{{ '/' | absolute_url }}">
   <link rel="alternate" type="application/rss+xml" title="Research notes" href="feed.xml">
+  <title>闫章存 Zhangcun Yan · 交通运输工程</title>
+  <link rel="icon" href="assets/images/mark.svg">
   <link rel="stylesheet" href="assets/styles/homepage.css">
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <script src="assets/scripts/homepage.js" defer></script>
+  <script defer src="assets/scripts/homepage.js"></script>
 </head>
-<body>
-  <a class="skip" href="#profile">Skip to profile</a>
-  <div class="page" id="overview">
-    <nav class="sidebar" aria-label="On this page">
-      <div class="directory">
-        <div class="mobile-bar">
-          <a href="#profile">{{ site.title | escape }}</a>
-          <button type="button" hidden aria-controls="links" aria-expanded="false">Contents</button>
-        </div>
-        <div id="links">
-          <div class="group">
-            <strong>Zhangcun Yan</strong>
-            <a href="#profile">Home</a>
-            <a href="#research">Research</a>
-            <a href="#education">Background</a>
-          </div>
-          <div class="group">
-            <strong>Academic work</strong>
-            <a href="#publications">Publications</a>
-            <a href="#talks">Talks &amp; posters</a>
-            <a href="#service">Service</a>
-          </div>
-          <div class="group">
-            <strong>Teaching</strong>
-            <a href="#teaching">Supervision</a>
-            <a href="#resources">Learning resources</a>
-            <a href="#notes">Research notes</a>
-          </div>
-          <a class="cv" href="documents/profile/zhangcun-yan-cv-2024-01.pdf">
-            <svg width="16" height="19" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-              <path d="M1 1h9l5 5v12H1zM10 1v5h5M4 10h8m-8 3h6"/>
-            </svg>
-            <span>Curriculum vitae<small>PDF · January 2024</small></span>
-          </a>
+<body id="top">
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#top"><img src="assets/images/mark.svg" width="39" height="36" alt="">Zhangcun Yan</a>
+    <nav id="sections" aria-label="导航 / Navigation">
+      <a href="#top" aria-current="location"><span data-zh="首页" data-en="Home">首页</span></a>
+      <a href="#news" ><span data-zh="学生获奖" data-en="Awards">学生获奖</span></a>
+      <a href="#software" ><span data-zh="软件与系统" data-en="Software">软件与系统</span></a>
+      <a href="#team" ><span data-zh="团队成员" data-en="Team">团队成员</span></a>
+      <a href="#notes" ><span data-zh="研究笔记" data-en="Notes">研究笔记</span></a>
+      <a href="#publications" ><span data-zh="学术成果" data-en="Publications">学术成果</span></a>
+      <a href="#about" ><span data-zh="个人经历" data-en="Background">个人经历</span></a>
+
+    </nav>
+    <div class="actions">
+      <button class="lang" aria-label="Switch to English"><svg class="ic ic-globe" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.4" ry="9.7"/><path d="M2.4 12h19.2"/></svg><span data-zh="EN" data-en="中">EN</span></button>
+      <a href="documents/profile/zhangcun-yan-cv-2024-01.pdf" class="primary" title="CV · 2024.01 · PDF" download><svg class="ic ic-cv" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg><span data-zh="个人简历" data-en="CV">个人简历</span></a>
+      <button id="hamburger" aria-label="菜单 / Menu" aria-expanded="false" aria-controls="sections"><svg class="ic ic-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="profile">
+    <div class="wrap profile-body">
+      <img class="portrait" src="assets/images/zhangcun-yan.webp" alt="闫章存" width="172" height="172">
+      <div class="bio">
+        <h1>闫章存 <span lang="en">Zhangcun Yan</span></h1>
+        <div class="position"><b><span data-zh="讲师" data-en="Lecturer">讲师</span></b><a href="https://www.csust.edu.cn/jtysgcxy/" target="_blank" rel="noopener"><span data-zh="长沙理工大学  交通运输工程学院" data-en="School of Traffic and Transportation Engineering, Changsha University of Science &amp; Technology">长沙理工大学  交通运输工程学院</span></a></div>
+        <div class="social">
+          <a href="mailto:{{ site.email | escape }}" title="{{ site.email | escape }}"><svg class="ic ic-mail" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.6"/><path d="m3 6 9 7 9-7"/></svg><span data-zh="邮箱" data-en="Email">邮箱</span></a>
+          <a href="{{ site.google_scholar_url | escape }}" target="_blank" rel="noopener"><svg class="ic ic-scholar" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g stroke="none"><path d="M0 9.6 12 0l12 9.6L12 19Z" fill="#3979e4"/><path d="M12 0v19l12-9.4Z" fill="#1c52a9"/><circle cx="12" cy="16.4" r="7.6" fill="#a9ccff"/><path d="M4.4 16.4a7.6 7.6 0 0 1 15.2 0" fill="#6da2f7"/></g></svg>Google Scholar</a>
+          <a href="https://github.com/{{ site.github_username | escape }}" target="_blank" rel="noopener"><svg class="ic ic-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .35a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.09-.73.09-.73 1.19.09 1.83 1.23 1.83 1.23 1.07 1.84 2.8 1.31 3.48 1 .11-.77.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.94 0-1.32.47-2.39 1.23-3.24-.12-.31-.53-1.54.12-3.2 0 0 1.01-.33 3.3 1.23a11.6 11.6 0 0 1 6.02 0c2.3-1.56 3.31-1.23 3.31-1.23.65 1.66.24 2.89.12 3.2.76.85 1.23 1.92 1.23 3.24 0 4.62-2.81 5.63-5.48 5.93.43.38.81 1.1.81 2.22v3.31c0 .32.22.69.82.58A12 12 0 0 0 12 .35Z"/></svg>GitHub</a>
+          <a href="https://orcid.org/0000-0003-3588-761X" target="_blank" rel="noopener"><svg class="ic ic-orcid" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="12" stroke="none" fill="#97bf32"/><path stroke="white" d="M6.7 9.4v8.2M11 6.5h2.2a5.5 5.5 0 0 1 0 11H11Z"/><circle cx="6.7" cy="6.35" r="1.15" fill="white" stroke="none"/></svg>ORCID</a>
         </div>
       </div>
+<<<<<<< Updated upstream
     </nav>
 
     <main id="main-content">
@@ -171,6 +172,79 @@ permalink: /
         <a href="#profile">Back to top ↑</a>
       </footer>
     </main>
+=======
+      <div id="research">
+        <h2 data-zh="研究方向" data-en="Research interests">研究方向</h2>
+        <p class="intro"><span data-zh="我用计算机视觉重构车辆、骑行者和行人在路口的轨迹，再用因果推断分析车速和转向行为对碰撞风险的影响。" data-en="I use computer vision and causal analysis to study how drivers, cyclists and pedestrians share intersections and how to reduce crash risk.">我用计算机视觉重构车辆、骑行者和行人在路口的轨迹，再用因果推断分析车速和转向行为对碰撞风险的影响。</span></p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap highlights">
+    {% include achievements.html %}
+>>>>>>> Stashed changes
   </div>
-</body>
-</html>
+  {% include team.html %}
+  <section id="notes" class="band">
+    <div class="wrap">
+      <div class="heading">
+        <h2><span data-zh="研究笔记" data-en="Research notes">研究笔记</span></h2>
+        <label class="search"><svg class="ic ic-search" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.1"/><path d="m15.4 15.4 5.5 5.5"/></svg><input type="search" id="query" aria-label="搜索笔记 / Search notes" placeholder="搜索笔记"></label>
+      </div>
+      {% include research-notes.html %}
+      <div class="empty" hidden><span data-zh="没有找到相关笔记。" data-en="No matching notes.">没有找到相关笔记。</span> <button id="reset"><span data-zh="清除筛选" data-en="Clear filters">清除筛选</span></button></div>
+      <button class="more" id="more-notes" aria-controls="list" aria-expanded="false"><span data-zh="查看全部笔记" data-en="All notes">查看全部笔记</span> <svg class="ic ic-down" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <span class="sr" role="status" id="count"></span>
+    </div>
+  </section>
+  <section class="wrap block" id="publications">
+    <div class="heading"><h2><span data-zh="学术成果" data-en="Publications">学术成果</span></h2>
+      <a class="link" target="_blank" rel="noopener" href="{{ site.google_scholar_url | escape }}">Google Scholar <svg class="ic ic-external" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a>
+    </div>
+    {% include selected-publications.html %}
+    <button class="more" id="more-papers" aria-controls="papers" aria-expanded="false"><span data-zh="更多论文与预印本" data-en="More articles &amp; preprints">更多论文与预印本</span> <svg class="ic ic-down" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <details class="extra" id="talks"><summary><span data-zh="会议报告与学术服务" data-en="Talks &amp; service">会议报告与学术服务</span> <svg class="ic ic-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>Investigating and Modeling Motorized and Non-Motorized Interaction Behavior in Shared Spaces of Intersections</p>
+      <dl>
+        <dt>2024.01.09</dt><dd>Transportation Research Board Annual Meeting, Washington, DC · <a href="documents/talks/2024-01-09-trb-poster.pdf" target="_blank" rel="noopener"><span data-zh="海报" data-en="Poster">海报</span> (PDF)</a></dd>
+        <dt>2023.08.23</dt><dd>Polytechnique Montréal, Montréal, Canada · <a href="documents/talks/2023-08-23-montreal-slides.pdf" target="_blank" rel="noopener"><span data-zh="报告" data-en="Slides">报告</span> (PDF)</a></dd>
+        <dt id="service"><span data-zh="期刊审稿" data-en="Reviewer">期刊审稿</span></dt><dd>IEEE Transactions on Intelligent Transportation Systems<br>Journal of Transportation Engineering</dd>
+      </dl>
+    </details>
+  </section>
+  <section id="about" class="band">
+    <div class="wrap">
+      <div class="heading"><h2><span data-zh="个人经历" data-en="Background">个人经历</span></h2></div>
+      <div id="education" class="about-body">
+        <dl>
+          <dt><span data-zh="现任" data-en="Present">现任</span></dt><dd><span data-zh="长沙理工大学 · 交通运输工程学院讲师" data-en="Lecturer · Changsha University of Science &amp; Technology">长沙理工大学 · 交通运输工程学院讲师</span></dd>
+          <dt>2023 – 2024</dt><dd><span data-zh="蒙特利尔理工学院 · 国家公派联合培养博士生" data-en="Visiting Ph.D. student · Polytechnique Montréal, CSC">蒙特利尔理工学院 · 国家公派联合培养博士生</span><br><a href="https://n.saunier.free.fr/saunier/"><span data-zh="Nicolas Saunier 教授课题组" data-en="Prof. Nicolas Saunier’s research group">Nicolas Saunier 教授课题组</span></a></dd>
+          <dt><span data-zh="2019 级" data-en="2019 cohort">2019 级</span></dt><dd><span data-zh="同济大学 · 交通运输工程博士" data-en="Ph.D. in Transportation Engineering · Tongji University">同济大学 · 交通运输工程博士</span> · <a href="https://tops.tongji.edu.cn/info/1134/2391.htm">TOPS</a></dd>
+          <dt>2018 – 2019</dt><dd><span data-zh="深圳市城市交通规划设计研究中心 · 交通工程师" data-en="Traffic engineer · Shenzhen Urban Transport Planning Center">深圳市城市交通规划设计研究中心 · 交通工程师</span></dd>
+          <dt>2015 – 2018</dt><dd><span data-zh="西南交通大学 · 交通运输工程硕士" data-en="M.S. in Transportation Engineering · Southwest Jiaotong University">西南交通大学 · 交通运输工程硕士</span></dd>
+          <dt>2011 – 2015</dt><dd><span data-zh="宁波工程学院 · 交通运输学士" data-en="B.S. in Transportation · Ningbo University of Technology">宁波工程学院 · 交通运输学士</span></dd>
+        </dl>
+        <figure><a href="documents/talks/2023-08-23-montreal-slides.pdf#page=8" target="_blank" rel="noopener"><img src="assets/images/longchang-changyang-trajectories.webp" alt="上海交叉口轨迹重构图" loading="lazy" width="660" height="370"></a>
+        <figcaption><span data-zh="上海隆昌路与长阳路交叉口的交通轨迹重构" data-en="Reconstructed trajectories at Longchang–Changyang, Shanghai">上海隆昌路与长阳路交叉口的交通轨迹重构</span></figcaption></figure>
+      </div>
+      <details class="extra" id="teaching"><summary><span data-zh="学生指导与学习资源" data-en="Teaching &amp; learning resources">学生指导与学习资源</span> <svg class="ic ic-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <dl>
+          <dt><span data-zh="研究生指导" data-en="Supervision">研究生指导</span></dt><dd><a href="documents/teaching/car-following-models.pdf" target="_blank" rel="noopener"><span data-zh="车辆跟驰模型梳理（刘芸江整理）" data-en="Car-following models, compiled by 刘芸江">车辆跟驰模型梳理（刘芸江整理）</span> (PDF)</a></dd>
+          <dt><span data-zh="本科生指导" data-en="Undergraduate">本科生指导</span></dt><dd><a href="#notes"><span data-zh="课程学习、学科竞赛与科研训练笔记" data-en="Coursework, competitions and research notes">课程学习、学科竞赛与科研训练笔记</span></a></dd>
+          <dt id="resources" class="sr"><span data-zh="学习资源" data-en="Resources">学习资源</span></dt><dt><span data-zh="课程" data-en="Courses">课程</span></dt><dd><a href="https://math.mit.edu/~gs/learningfromdata/#top">Linear Algebra and Learning from Data</a> · Gilbert Strang<br>
+            <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU">Machine Learning</a> · Andrew Ng</dd><dt><span data-zh="数学" data-en="Mathematics">数学</span></dt><dd><a href="https://www.cs.toronto.edu/~duvenaud/cookbook/">The Kernel Cookbook</a> · Choosing covariance functions<br>
+            <a href="https://www.bilibili.com/video/BV1L54y1F7ry/">Become a Linear Algebra Master</a> · <span lang="zh-Hans">线性代数视频课程</span></dd><dt><span data-zh="交通流" data-en="Traffic flow">交通流</span></dt><dd><em>Traffic Flow Dynamics: Data, Models and Simulation</em><br>Martin Treiber and Arne Kesting</dd><dt><span data-zh="计算机视觉" data-en="Computer vision">计算机视觉</span></dt><dd><a href="https://github.com/neozhaoliang/visual-vehicle-behavier-analyzer">Vehicle tracking with YOLOv3 and SORT</a> ·
+            <a href="https://github.com/roboflow/supervision">Supervision</a> ·
+            <a href="https://github.com/Fafa-DL/Awesome-Backbones">Awesome Backbones</a></dd><dt><span data-zh="代码与数据" data-en="Code &amp;amp; data">代码与数据</span></dt><dd><a href="https://www.kaggle.com/code/">Kaggle Code</a> · <a href="https://github.com/">GitHub</a></dd>
+        </dl>
+      </details>
+    </div>
+  </section>
+</main>
+{% include footer.html %}
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-inner">
+    <form method="dialog"><button class="circle" aria-label="关闭 / Close" autofocus><svg class="ic ic-close" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+    <div id="panel"></div>
+  </div>
+</dialog>
+</body></html>

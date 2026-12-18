@@ -1,26 +1,20 @@
-<section id="notes">
-  <h2>Research notes</h2>
-  <div class="tools" hidden>
-    <label>Topic
-      <select id="topic">
-        <option value="">All topics</option>
-        {% assign topics = site.posts | map: "topic" | compact | uniq | sort %}
-        {% for topic in topics %}<option>{{ topic | escape }}</option>{% endfor %}
-      </select>
-    </label>
-    <span id="count" role="status"></span>
-    <button type="button" id="expand">Expand all</button>
-  </div>
-  {% for post in site.posts %}
-    <details id="note-{{ post.slug | slugify }}" data-topic="{{ post.topic | escape }}" data-tags="{{ post.tags | join: '|' | escape }}">
-      <summary>
-        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
-        <span>{{ post.title | escape }}</span>
-      </summary>
-      <div class="body">
-        <p class="byline">{{ post.author | default: site.author | escape }}{% if post.topic %} · {{ post.topic | escape }}{% endif %}</p>
-        {{ post.content }}
-      </div>
-    </details>
+<div class="tabs" id="topics">
+  <button data-topic="" aria-pressed="true"><span data-zh="全部" data-en="All">全部</span> {{ site.posts | size }}</button>
+  {% assign topics = site.posts | map: 'topic' | compact | uniq %}
+  {% for topic in topics %}
+    {% assign topic_name = site.data.notes.topics[topic] | default: topic %}
+    <button data-topic="{{ topic | escape }}" aria-pressed="false" data-zh="{{ topic_name | escape }}" data-en="{{ topic | escape }}">{{ topic_name | escape }}</button>
   {% endfor %}
-</section>
+</div>
+<div id="list">
+  {% for post in site.posts %}
+    {% assign title_cn = site.data.notes.titles[post.slug] | default: post.title %}
+    {% assign topic_name = site.data.notes.topics[post.topic] | default: post.topic %}
+    <a class="note-row" id="note-{{ post.slug | slugify }}" href="{{ post.url | relative_url }}" target="_blank" rel="noopener" data-topic="{{ post.topic | escape }}" data-tags="{{ post.tags | join: '|' | escape }}" data-search="{{ title_cn | escape }} {{ post.title | escape }} {{ post.author | escape }} {{ topic_name | escape }} {{ post.topic | escape }} {{ post.tags | join: ' ' | escape }}" title="在新标签页打开 / Open in a new tab">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+      <strong data-zh="{{ title_cn | escape }}" data-en="{{ post.title | escape }}">{{ title_cn | escape }}</strong>
+      <span class="category" data-zh="{{ topic_name | escape }}" data-en="{{ post.topic | escape }}">{{ topic_name | escape }}</span>
+      <span class="ic ic-external" aria-hidden="true">↗</span>
+    </a>
+  {% endfor %}
+</div>

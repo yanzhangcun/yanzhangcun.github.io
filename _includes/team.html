@@ -1,0 +1,9 @@
+<section class="wrap team" id="team">
+  <div class="heading"><h2 data-zh="团队成员" data-en="Team members">团队成员</h2></div>
+  <ul>
+    {% for member in site.data.achievements.members %}
+    <li><b>{{ member.name | escape }}</b><span lang="en">{{ member.en | escape }}</span></li>
+    {% endfor %}
+  </ul>
+  <a href="#teaching" class="link"><span data-zh="学生指导与学习资源" data-en="Teaching & resources">学生指导与学习资源</span> ↓</a>
+</section>
